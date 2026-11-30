@@ -7,85 +7,10 @@ return {
     },
   },
 
-  {
-    "catppuccin/nvim",
-    lazy = true,
-    name = "catppuccin",
-    opts = {
-      lsp_styles = {
-        underlines = {
-          errors = { "undercurl" },
-          hints = { "undercurl" },
-          warnings = { "undercurl" },
-          information = { "undercurl" },
-        },
-      },
-      background = {
-        light = "latte",
-      },
-      integrations = {
-        aerial = true,
-        alpha = true,
-        cmp = true,
-        dashboard = true,
-        flash = true,
-        fzf = true,
-        grug_far = true,
-        gitsigns = true,
-        headlines = true,
-        illuminate = true,
-        indent_blankline = { enabled = true },
-        leap = true,
-        lsp_trouble = true,
-        mason = true,
-        mini = true,
-        navic = { enabled = true, custom_bg = "lualine" },
-        neotest = true,
-        neotree = true,
-        noice = true,
-        notify = true,
-        snacks = true,
-        telescope = true,
-        treesitter_context = true,
-        which_key = true,
-      },
-    },
-    specs = {
-      {
-        "akinsho/bufferline.nvim",
-        optional = true,
-        opts = function(_, opts)
-          if (vim.g.colors_name or ""):find("catppuccin") then
-            opts.highlights = require("catppuccin.special.bufferline").get_theme()
-          end
-        end,
-      },
-    },
-  },
-
-  -- nix over mason
+  -- disable mason
   { "mason-org/mason.nvim", enabled = false },
   { "mason-org/mason-lspconfig.nvim", enabled = false },
   { "jay-babu/mason-null-ls.nvim", enabled = false },
-
-  {
-    "mfussenegger/nvim-lint",
-    opts = {
-      linters = {
-        ["markdownlint-cli2"] = {
-          args = {
-            "--config",
-            vim.fn.json_encode({
-              config = {
-                MD013 = false, -- Disables line-length check
-              },
-            }),
-            "--",
-          },
-        },
-      },
-    },
-  },
 
   {
     "neovim/nvim-lspconfig",
@@ -147,33 +72,33 @@ return {
           enabled = true, -- compiles LaTeX to PDF via tectonic -> PNG via magick
         },
       })
-      opts.picker = vim.tbl_deep_extend("force", opts.picker or {}, {
-        ui_select = false,
-        layout = {
-          { preview = true },
-          layout = {
-            box = "horizontal",
-            width = 0.8,
-            height = 0.8,
-            {
-              box = "vertical",
-              border = "rounded",
-              title = "{source} {live} {flags}",
-              title_pos = "center",
-              { win = "input", height = 1, border = "bottom" },
-              { win = "list", border = "none" },
-            },
-            { win = "preview", border = "rounded", width = 0.7, title = "{preview}" },
-          },
-        },
-        sources = {
-          explorer = {
-            cycle = true,
-            auto_close = true,
-          },
-          files = {},
-        },
-      })
+      -- opts.picker = vim.tbl_deep_extend("force", opts.picker or {}, {
+      --   ui_select = false,
+      --   layout = {
+      --     { preview = true },
+      --     layout = {
+      --       box = "horizontal",
+      --       width = 0.8,
+      --       height = 0.8,
+      --       {
+      --         box = "vertical",
+      --         border = "rounded",
+      --         title = "{source} {live} {flags}",
+      --         title_pos = "center",
+      --         { win = "input", height = 1, border = "bottom" },
+      --         { win = "list", border = "none" },
+      --       },
+      --       { win = "preview", border = "rounded", width = 0.7, title = "{preview}" },
+      --     },
+      --   },
+      --   sources = {
+      --     explorer = {
+      --       cycle = true,
+      --       auto_close = true,
+      --     },
+      --     files = {},
+      --   },
+      -- })
 
       if opts.dashboard and opts.dashboard.preset and opts.dashboard.preset.keys then
         for _, button in ipairs(opts.dashboard.preset.keys) do
@@ -187,6 +112,7 @@ return {
       return opts
     end,
   },
+
   {
     "MeanderingProgrammer/render-markdown.nvim",
     opts = {
@@ -195,4 +121,5 @@ return {
       },
     },
   },
+
 }
