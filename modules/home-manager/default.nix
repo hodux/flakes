@@ -30,7 +30,7 @@ in
       ".config/kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
       ".config/niri/config.kdl".source =
         config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
-      ".config/noctalia/noctalia-config.toml".source =
+      ".config/noctalia/config.toml".source =
         config.lib.file.mkOutOfStoreSymlink "${dotfiles}/noctalia/noctalia-config.toml";
       ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
       ".config/tmux".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/tmux";

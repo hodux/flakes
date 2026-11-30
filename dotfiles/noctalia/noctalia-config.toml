@@ -2,7 +2,24 @@
 enable_sounds = true
 
 [bar]
-order = [ "default"]
+order = [ "default" ]
+
+    [bar.default]
+    end = [
+        "tray",
+        "mirror",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "input_volume",
+        "volume",
+        "brightness",
+        "battery",
+        "control-center",
+        "session"
+    ]
+    margin_edge = 4
 
 [brightness]
 enable_ddcutil = true
@@ -31,11 +48,14 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 [location]
 auto_locate = true
 
+[plugins]
+enabled = [ "elijaharch/wl-screen-mirror" ]
+
 [shell]
 settings_show_advanced = true
 
     [shell.screen_corners]
-    enabled = true
+    enabled = false
 
 [theme]
 community_palette = "Inabakumori"
@@ -45,8 +65,17 @@ source = "community"
 [wallpaper]
 directory = "/home/rintaro/Pictures/Wallpapers"
 
+[widget.bluetooth]
+hide_when_adapter_off = true
+hide_when_no_connected_device = true
+peek = true
+show_label = true
+
 [widget.date]
 format = "{:%a, %d %b}"
+
+[widget.mirror]
+type = "elijaharch/wl-screen-mirror:mirror"
 
 [widget.tray]
 drawer = true

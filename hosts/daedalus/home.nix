@@ -2,34 +2,14 @@
 
 {
   home.file.".config/noctalia/extra.toml".text = ''
+    [bar.default]
+    margin_ends = 500
+
+        [bar.default.monitor.DELL]
+        margin_ends = 900
+
     [control_center]
     hidden_tabs = [ "power" ]
-
-    [bar]
-    order = [ "default", "small" ]
-
-        [bar.default]
-        enabled = false
-        margin_edge = 6
-
-        [bar.small]
-        end = [
-            "tray",
-            "notifications",
-            "clipboard",
-            "network",
-            "bluetooth",
-            "volume",
-            "brightness",
-            "battery",
-            "control-center",
-            "session"
-        ]
-        margin_edge = 4
-        margin_ends = 525
-
-            [bar.small.monitor.DELL]
-            margin_ends = 900
 
     [osd]
     monitors = [ "DP-1" ]
