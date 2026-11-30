@@ -47,34 +47,14 @@ if vim.g.vscode then
   vim.keymap.set("n", "<leader>e", function()
     vscode.action("workbench.action.toggleSidebarVisibility")
   end, { desc = "Toggle Primary Side Bar" })
-  vim.keymap.set("n", "<leader>fe", function()
+  vim.keymap.set("n", "<leader>E", function()
     vscode.action("workbench.view.explorer")
-  end, { desc = "File Explorer" })
-
-  -- Search / Grep
-  vim.keymap.set("n", "<leader>sg", function()
-    vscode.action("workbench.action.findInFiles")
-  end, { desc = "Search in Files" })
-  vim.keymap.set("n", "<leader>sw", function()
-    vscode.action("workbench.action.findInFiles")
-  end, { desc = "Search Word" })
+  end, { desc = "Explorer (Folders)" })
 
   -- Buffers / Editors
   vim.keymap.set("n", "Q", function()
     vscode.action("workbench.action.closeActiveEditor")
   end, { desc = "Close Editor" })
-  vim.keymap.set("n", "<leader>bd", function()
-    vscode.action("workbench.action.closeActiveEditor")
-  end, { desc = "Close Editor" })
-  vim.keymap.set("n", "<leader>bD", function()
-    vscode.action("workbench.action.closeOtherEditors")
-  end, { desc = "Close Other Editors" })
-  vim.keymap.set("n", "<leader>bo", function()
-    vscode.action("workbench.action.closeOtherEditors")
-  end, { desc = "Close Other Editors" })
-  vim.keymap.set("n", "<leader>bb", function()
-    vscode.action("workbench.action.showAllEditorsByMostRecentlyUsed")
-  end, { desc = "Switch Editor" })
 
   -- Code / LSP
   vim.keymap.set("n", "<leader>ca", function()
@@ -86,9 +66,6 @@ if vim.g.vscode then
   vim.keymap.set("n", "<leader>cf", function()
     vscode.action("editor.action.formatDocument")
   end, { desc = "Format Document" })
-  vim.keymap.set("n", "<leader>cd", function()
-    vscode.action("editor.action.showHover")
-  end, { desc = "Line Diagnostics / Hover" })
   vim.keymap.set("n", "<leader>xx", function()
     vscode.action("workbench.actions.view.problems")
   end, { desc = "Problems / Diagnostics" })
@@ -178,6 +155,6 @@ else
       end
     end,
   })
-    :map("<leader>ux")
-    :map("<leader>uM")
+      :map("<leader>ux")
+      :map("<leader>uM")
 end
